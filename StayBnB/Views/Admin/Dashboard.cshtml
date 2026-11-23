@@ -1,0 +1,32 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Command Center</h1>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <h3>Total Users</h3>
+        <div class="value">@ViewBag.Users</div>
+    </div>
+    <div class="metric-card">
+        <h3>Pending Host Apps</h3>
+        <div class="value">@ViewBag.Pending</div>
+    </div>
+    <div class="metric-card">
+        <h3>Active Properties</h3>
+        <div class="value">@ViewBag.Properties</div>
+    </div>
+    <div class="metric-card">
+        <h3>Total Bookings</h3>
+        <div class="value">@ViewBag.Bookings</div>
+    </div>
+</div>
+
+<div style="margin-top: 30px;">
+    <a asp-action="HostRequests" class="btn-primary" style="display: inline-block; width: auto; margin-right: 15px;">Review Host Requests</a>
+    <a asp-action="Users" class="btn-primary" style="display: inline-block; width: auto; background-color: #222;">Manage Users</a>
+</div>

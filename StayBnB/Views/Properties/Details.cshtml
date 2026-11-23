@@ -1,0 +1,78 @@
+﻿@model StayBnB.Models.HostProperty
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container py-5">
+    <h1 class="fw-bold mb-2">@Model.Title</h1>
+    <p class="text-muted mb-4"><i class="bi bi-geo-alt-fill text-danger"></i> @Model.Address</p>
+
+    <!-- photo gallery -->
+    <div class="row g-2 mb-4">
+        @if (Model.PropertyImages != null && Model.PropertyImages.Any())
+        {
+            foreach (var img in Model.PropertyImages)
+            {
+                <div class="col-md-4">
+                    <img src="@img.ImageUrl" class="w-100 rounded-4 object-fit-cover shadow-sm" style="height: 280px;" alt="Property Image" />
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <img src="https://via.placeholder.com/800x400?text=No+Image" class="w-100 rounded-4 object-fit-cover" style="height: 350px;" alt="Default Image" />
+            </div>
+        }
+    </div>
+
+    <div class="row g-5">
+        <!-- property information -->
+        <div class="col-lg-8">
+            <h3 class="fw-semibold">Hosted by @Model.Host?.FirstName</h3>
+            <p class="text-secondary mt-3">@Model.Description</p>
+            <hr class="my-4" />
+            <h5 class="fw-bold">What this place offers</h5>
+            <p class="text-muted">WiFi, Kitchen, Washer, Air Conditioning, Heating</p>
+        </div>
+
+        <!-- widget for bookings -->
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-lg rounded-4 p-4 sticky-top" style="top: 20px;">
+                <h3 class="fw-bold mb-3">R @Model.PricePerNight.ToString("N0") <small class="text-muted fs-6">/ night</small></h3>
+
+                <form asp-controller="Bookings" asp-action="Book" method="post">
+                    <input type="hidden" name="PropertyId" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">CHECK-IN</label>
+                        <input type="date" name="CheckIn" class="form-control rounded-3" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">CHECK-OUT</label>
+                        <input type="date" name="CheckOut" class="form-control rounded-3" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold small">GUESTS</label>
+                        <input type="number" name="Travelers" value="1" min="1" max="20" class="form-control rounded-3" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 py-3 rounded-3 fw-bold mt-2">Reserve</button>
+                </form>
+
+                <div class="text-center mt-3 text-muted small">
+                    <p class="mb-1">You won't be charged yet</p>
+                    <div class="d-flex justify-content-between mt-3">
+                        <span>Cleaning fee</span>
+                        <span>R 300</span>
+                    </div>
+                    <div class="d-flex justify-content-between mt-2">
+                        <span>Service fee</span>
+                        <span>R 372</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

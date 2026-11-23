@@ -1,0 +1,41 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Host Requests Management";
+}
+
+<div class="container py-5" style="color: #ffffff;">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Host Application Requests</h2>
+        <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-light btn-sm rounded-pill">Back to Dashboard</a>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 p-4" style="background-color: #1e1e1e;">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- placeholder row or loop if model contains items -->
+                    <tr>
+                        <td>Elsie Masuku</td>
+                        <td>elsie@staybnb.local</td>
+                        <td>2026-01-28</td>
+                        <td><span class="badge bg-warning text-dark">Pending</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-success btn-sm fw-bold px-3 rounded-pill">Approve</button>
+                            <button class="btn btn-danger btn-sm fw-bold px-3 rounded-pill">Reject</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

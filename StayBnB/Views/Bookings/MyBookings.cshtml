@@ -1,0 +1,49 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model IEnumerable<StayBnB.Models.Booking>
+@{
+    ViewData["Title"] = "My Bookings";
+}
+
+<h1>My Bookings</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div style="background: #e1dfdd; padding: 10px; margin-bottom: 15px; border-radius: 6px;">@TempData["Message"]</div>
+}
+
+<table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+    <tr style="background: #f1f1f1; text-align: left;">
+        <th style="padding: 12px;">Property</th>
+        <th style="padding: 12px;">Check-In</th>
+        <th style="padding: 12px;">Check-Out</th>
+        <th style="padding: 12px;">Total Price</th>
+        <th style="padding: 12px;">Status</th>
+        <th style="padding: 12px;">Check-In Verification Document</th>
+    </tr>
+    @foreach (var booking in Model)
+    {
+        <tr style="border-bottom: 1px solid #ebebeb;">
+            <td style="padding: 12px;">@booking.Property?.Title</td>
+            <td style="padding: 12px;">@booking.CheckInDate.ToShortDateString()</td>
+            <td style="padding: 12px;">@booking.CheckOutDate.ToShortDateString()</td>
+            <td style="padding: 12px;">R @booking.TotalPrice</td>
+            <td style="padding: 12px;"><strong>@booking.Status</strong></td>
+            <td style="padding: 12px;">
+                @if (booking.Status == "Approved")
+                {
+                    <form asp-action="UploadDocument" enctype="multipart/form-data" method="post">
+                        <input type="hidden" name="bookingId" value="@booking.Id" />
+                        <input type="file" name="document" required style="font-size: 12px;" />
+                        <button type="submit" class="btn-primary" style="padding: 4px 8px; font-size: 12px; margin-top: 4px;">Upload ID</button>
+                    </form>
+                }
+                else
+                {
+                    <span>Available when approved</span>
+                }
+            </td>
+        </tr>
+    }
+</table>

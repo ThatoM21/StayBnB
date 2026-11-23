@@ -1,0 +1,207 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #121212;
+    color: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Navbar */
+.navbar-staybnb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    border-bottom: 1px solid #222222;
+    background-color: #121212;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: #ff385c;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.search-bar-pill {
+    display: flex;
+    align-items: center;
+    border: 1px solid #333333;
+    border-radius: 40px;
+    padding: 8px 16px;
+    background-color: #222222;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    cursor: pointer;
+    color: #ffffff;
+}
+
+    .search-bar-pill div {
+        padding: 0 12px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #ffffff;
+    }
+
+        .search-bar-pill div:not(:last-child) {
+            border-right: 1px solid #444444;
+        }
+
+.search-btn-icon {
+    background-color: #ff385c;
+    color: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* Containers & Cards */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 24px;
+}
+
+.property-card {
+    background: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+    .property-card:hover {
+        transform: translateY(-4px);
+    }
+
+.property-img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.property-info {
+    padding: 8px 0;
+}
+
+.property-title {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 2px;
+    color: #ffffff;
+}
+
+.property-location {
+    color: #b0b0b0;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.property-price {
+    font-size: 15px;
+    color: #ffffff;
+}
+
+    .property-price span {
+        font-weight: bold;
+    }
+
+/* Forms & Buttons */
+.form-container {
+    max-width: 600px;
+    background: #1e1e1e;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    color: #ffffff;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: #e0e0e0;
+    }
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444444;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background-color: #ff385c;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+    .btn-primary:hover {
+        background-color: #e00b41;
+    }
+
+/* Dashboard Metrics */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: #1e1e1e;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #333333;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+    .metric-card h3 {
+        margin: 0 0 10px 0;
+        color: #b0b0b0;
+        font-size: 14px;
+    }
+
+    .metric-card .value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #ffffff;
+    }

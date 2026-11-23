@@ -1,0 +1,21 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model IEnumerable<StayBnB.Models.Notification>
+@{
+    ViewData["Title"] = "Notifications";
+}
+
+<div class="container">
+    <h2>Notifications</h2>
+    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        @foreach (var n in Model)
+        {
+            <div style="padding: 12px 0; border-bottom: 1px solid #ebebeb; display: flex; justify-content: space-between; align-items: center;">
+                <span>@n.Title</span>
+                <span style="font-size: 12px; color: #717171;">@n.CreatedAt</span>
+            </div>
+        }
+    </div>
+</div>
