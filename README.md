@@ -386,6 +386,4 @@ dotnet ef dbcontext list   # from the StayBnB/ folder
   </a>
 </p>
 
-<p align="center">
-  Made with ❤️ in South Africa 🇿🇦
-</p>
+
